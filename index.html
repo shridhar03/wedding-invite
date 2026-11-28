@@ -5,135 +5,189 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Wedding Invitation</title>
   <meta name="description" content="You are invited to our wedding." />
-  <meta name="theme-color" content="#4a0717" />
+  <meta name="theme-color" content="#120204" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
-  <canvas id="petals" aria-hidden="true"></canvas>
+<div class="phone" id="top">
 
-  <!-- ================= ENVELOPE INTRO ================= -->
-  <section id="intro" aria-label="Open the invitation">
-    <div class="intro-glow"></div>
-    <p class="intro-top">You are cordially invited</p>
-    <div class="env-stage">
-      <button class="envelope" id="envelope" aria-label="Open the envelope">
-        <span class="env-back"></span>
-        <span class="letter">
-          <span class="letter-inner">
-            <small>The wedding of</small>
-            <strong data-bind="groom.name"></strong>
-            <em>&amp;</em>
-            <strong data-bind="bride.name"></strong>
-          </span>
-        </span>
-        <span class="env-pocket"></span>
-        <span class="env-flap"></span>
-        <span class="seal"><span data-bind="initials"></span></span>
-      </button>
+  <!-- 1. GLITTER COVER -->
+  <section id="cover" aria-label="Blow on the glitter to open the invitation">
+    <canvas id="glitter" aria-hidden="true"></canvas>
+    <p class="cover-top">Something lovely is hiding under the glitter</p>
+    <div class="cover-bottom">
+      <h2 class="cover-title">Blow on the glitter</h2>
+      <p class="cover-sub" id="coverSub">tap the screen, then one soft breath will do</p>
+      <div class="mic-meter" aria-hidden="true"><i id="micLevel"></i></div>
     </div>
-    <p class="intro-hint">Tap the seal to open</p>
+    <button class="skip" id="skipBtn" hidden>or tap here to open</button>
   </section>
 
-  <!-- ================= MAIN INVITE ================= -->
-  <main id="invite" aria-hidden="true">
-
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="toran" aria-hidden="true"></div>
-      <div class="hero-layer layer-mandala" data-depth="0.15" aria-hidden="true"></div>
-      <p class="blessing reveal" data-bind="blessingLine"></p>
-      <div class="arch reveal" data-depth="0.35">
-        <div class="arch-frame">
-          <img class="couple" src="assets/couple.svg" alt="Illustration of the bride and groom" />
-        </div>
-        <span class="garland left"></span><span class="garland right"></span>
-      </div>
-      <h1 class="names reveal">
-        <span data-bind="groom.name"></span>
-        <span class="amp">&amp;</span>
-        <span data-bind="bride.name"></span>
+  <!-- 2. CURTAIN STAGE -->
+  <section class="stage" id="stage">
+    <div class="stage-dark"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <canvas id="sparkles" aria-hidden="true"></canvas>
+    <div class="stage-text">
+      <p class="small-italic" data-bind="togetherLine"></p>
+      <h1 class="couple-names">
+        <span class="script name" data-bind="groom"></span>
+        <span class="script amp">&amp;</span>
+        <span class="script name" data-bind="bride"></span>
       </h1>
-      <p class="hero-date reveal" id="heroDate"></p>
-      <div class="scroll-cue" aria-hidden="true"><span></span></div>
-    </section>
+      <p class="small-italic" data-bind="inviteLine"></p>
+      <p class="date-caps" id="dateCaps"></p>
+      <p class="small-italic venue-line" id="venueLine"></p>
+    </div>
+    <div class="platform" aria-hidden="true">
+      <img class="dancers" src="assets/dance.svg" alt="The bride and groom dancing" />
+      <div class="ring"></div>
+    </div>
+    <div class="curtain left" aria-hidden="true"></div>
+    <div class="curtain right" aria-hidden="true"></div>
+  </section>
 
-    <!-- INVITATION TEXT -->
-    <section class="panel">
-      <div class="card3d reveal">
-        <div class="ornament" aria-hidden="true">❦</div>
-        <p class="lead" data-bind="inviteLine"></p>
-        <div class="family">
-          <h2 data-bind="groom.name"></h2>
-          <p data-bind="groom.parents"></p>
-        </div>
-        <div class="with">with</div>
-        <div class="family">
-          <h2 data-bind="bride.name"></h2>
-          <p data-bind="bride.parents"></p>
-        </div>
+  <!-- 3. SATIN + LACE ENVELOPE LETTER -->
+  <section class="satin letter-scene" id="letterScene">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <article class="letter" id="letter">
+        <span class="wax" aria-hidden="true"></span>
+        <h3 class="script letter-greet" data-bind="letter.greeting"></h3>
+        <p class="letter-body" data-bind="letter.body"></p>
+        <p class="letter-sign"><span data-bind="letter.signoff"></span><br /><span class="script" id="letterNames"></span></p>
+      </article>
+      <div class="env-front"></div>
+    </div>
+  </section>
+
+  <!-- 4. SAVE THE DATE -->
+  <section class="dark-section save-date" id="saveDate">
+    <h3 class="script heading reveal">Save the date</h3>
+    <p class="small-italic reveal">Turn the pages to our day</p>
+    <div class="cal-wrap reveal">
+      <svg class="pearls" viewBox="0 0 40 220" aria-hidden="true" id="pearls"></svg>
+      <div class="calendar" id="calendar">
+        <div class="cal-head" data-bind="monogram"></div>
+        <div class="cal-pages" id="calPages"></div>
       </div>
-    </section>
+    </div>
+    <p class="caps-serif reveal" id="fullDate"></p>
+    <p class="small-italic reveal" data-bind="dateNote"></p>
+    <a class="pill reveal" id="calLink" target="_blank" rel="noopener">Add to my calendar</a>
+  </section>
 
-    <!-- SAVE THE DATE -->
-    <section class="panel">
-      <h3 class="section-title reveal">Save the Date</h3>
-      <div class="calendar reveal" id="calendar">
-        <div class="cal-ring"></div>
-        <div class="cal-month" id="calMonth"></div>
-        <div class="cal-day" id="calDay"></div>
-        <div class="cal-week" id="calWeek"></div>
-        <div class="cal-year" id="calYear"></div>
-      </div>
-    </section>
+  <div class="lace" aria-hidden="true"></div>
 
-    <!-- COUNTDOWN -->
-    <section class="panel">
-      <h3 class="section-title reveal">Counting down to forever</h3>
-      <div class="countdown reveal" id="countdown">
-        <div class="cube"><b data-unit="d">0</b><span>Days</span></div>
-        <div class="cube"><b data-unit="h">0</b><span>Hours</span></div>
-        <div class="cube"><b data-unit="m">0</b><span>Minutes</span></div>
-        <div class="cube"><b data-unit="s">0</b><span>Seconds</span></div>
-      </div>
-      <p class="married-msg" id="marriedMsg" hidden>Just married! Thank you for your blessings.</p>
-    </section>
+  <!-- 5. THE EVENING -->
+  <section class="ivory-section evening">
+    <h3 class="script heading reveal">The evening</h3>
+    <p class="small-italic reveal">How the night will unfold</p>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
 
-    <!-- EVENTS -->
-    <section class="panel">
-      <h3 class="section-title reveal">Wedding Festivities</h3>
-      <div class="events" id="events"></div>
-    </section>
+  <div class="lace flip" aria-hidden="true"></div>
 
-    <!-- VENUE -->
-    <section class="panel">
-      <h3 class="section-title reveal">The Venue</h3>
-      <div class="venue card3d reveal">
-        <h4 data-bind="venue.name"></h4>
-        <p data-bind="venue.address"></p>
-        <div class="map-wrap">
-          <iframe id="mapFrame" title="Map to the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-        <a class="btn" id="mapLink" target="_blank" rel="noopener">Get Directions</a>
-      </div>
-    </section>
+  <!-- 6. WHERE -->
+  <section class="dark-section where">
+    <h3 class="script heading reveal">Where</h3>
+    <div class="arch reveal" id="venueArch">
+      <svg viewBox="0 0 300 380" aria-hidden="true" class="ballroom">
+        <defs>
+          <radialGradient id="glow" cx=".5" cy=".25" r=".7"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".5" stop-color="#9a4a2a"/><stop offset="1" stop-color="#2a0b08"/></radialGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2416"/><stop offset="1" stop-color="#1b0705"/></linearGradient>
+        </defs>
+        <rect width="300" height="380" fill="url(#glow)"/>
+        <g fill="#2e0e0a" opacity=".55">
+          <path d="M20 120 q20 -40 40 0 v150 h-40z"/>
+          <path d="M240 120 q20 -40 40 0 v150 h-40z"/>
+        </g>
+        <rect y="270" width="300" height="110" fill="url(#floor)"/>
+        <g stroke="#ffe2a8" stroke-width="1.2" fill="none" opacity=".9">
+          <path d="M150 0 v40"/><path d="M110 70 q40 30 80 0"/><path d="M95 60 q55 45 110 0"/><path d="M125 82 q25 18 50 0"/>
+        </g>
+        <g fill="#fff1c9">
+          <circle cx="150" cy="45" r="5"/><circle cx="110" cy="70" r="3"/><circle cx="190" cy="70" r="3"/><circle cx="95" cy="60" r="3"/><circle cx="205" cy="60" r="3"/><circle cx="150" cy="92" r="4"/><circle cx="130" cy="84" r="2.5"/><circle cx="170" cy="84" r="2.5"/>
+        </g>
+        <g fill="#1a0604">
+          <rect x="40" y="290" width="220" height="10" rx="3"/><rect x="50" y="300" width="6" height="40"/><rect x="244" y="300" width="6" height="40"/>
+          <path d="M70 300 v-26 h14 v26 M110 300 v-26 h14 v26 M176 300 v-26 h14 v26 M216 300 v-26 h14 v26"/>
+        </g>
+        <g fill="#ffcf7a"><circle cx="100" cy="284" r="2"/><circle cx="150" cy="282" r="2.5"/><circle cx="200" cy="284" r="2"/></g>
+      </svg>
+      <img id="venuePhoto" alt="The venue" hidden />
+    </div>
+    <h4 class="caps-serif venue-name reveal" data-bind="venue.name"></h4>
+    <p class="small-italic reveal" data-bind="venue.address"></p>
+    <a class="pill reveal" id="dirLink" target="_blank" rel="noopener">Get directions</a>
+    <div class="map reveal"><iframe id="mapFrame" title="Map to the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="two-col reveal">
+      <div><h5 class="script">By car</h5><p data-bind="venue.byCar"></p></div>
+      <div><h5 class="script">Stay</h5><p data-bind="venue.stay"></p></div>
+    </div>
+  </section>
 
-    <!-- FOOTER -->
-    <section class="panel finale">
-      <p class="finale-script reveal">Your presence is our blessing</p>
-      <a class="btn btn-solid reveal" id="rsvpBtn" target="_blank" rel="noopener">RSVP on WhatsApp</a>
-      <p class="hashtag reveal" data-bind="hashtag"></p>
-      <p class="finale-names reveal"><span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span></p>
-    </section>
-  </main>
+  <!-- 7. DRESS CODE -->
+  <section class="satin dress">
+    <div class="monogram reveal" id="monogram2"></div>
+    <p class="small-italic reveal" data-bind="dressCode.line"></p>
+    <div class="swatches reveal">
+      <div class="swatch satin-sw"><span class="script">Satin</span></div>
+      <div class="swatch velvet-sw"><span class="script">Velvet</span></div>
+      <div class="swatch sequin-sw"><span class="script">Sequins</span></div>
+      <div class="swatch silk-sw"><span class="script">Silk</span></div>
+    </div>
+    <div class="palette reveal" aria-label="Colour palette">
+      <i style="--c:#2a0308"></i><i style="--c:#6e0a17"></i><i style="--c:#a3122d"></i><i style="--c:#c8963e"></i><i style="--c:#f1e4cf"></i>
+    </div>
+    <div class="dress-notes reveal">
+      <h5 class="script">For her</h5><p data-bind="dressCode.forHer"></p>
+      <h5 class="script">For him</h5><p data-bind="dressCode.forHim"></p>
+    </div>
+  </section>
 
-  <button class="music-btn" id="musicBtn" aria-label="Play music" aria-pressed="false" hidden>
-    <span class="bars"><i></i><i></i><i></i><i></i></span>
-  </button>
+  <div class="lace" aria-hidden="true"></div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <!-- 8. NOTES -->
+  <section class="ivory-section notes">
+    <div class="monogram dark reveal" id="monogram3"></div>
+    <div id="notes"></div>
+  </section>
+
+  <div class="lace flip" aria-hidden="true"></div>
+
+  <!-- 9. RSVP -->
+  <section class="ivory-section rsvp" id="rsvp">
+    <h3 class="script heading reveal">Will you join us?</h3>
+    <form id="rsvpForm" class="reveal" novalidate>
+      <label for="guestName">Your name</label>
+      <input id="guestName" name="name" autocomplete="name" required />
+      <fieldset>
+        <legend>Will you come?</legend>
+        <label class="radio"><input type="radio" name="coming" value="Yes, with pleasure" checked /> Yes, with pleasure</label>
+        <label class="radio"><input type="radio" name="coming" value="Sadly, I can't come" /> Sadly, I can't come</label>
+        <label class="radio"><input type="radio" name="coming" value="I'll reply a little later" /> I'll reply a little later</label>
+      </fieldset>
+      <label for="guests">Number of guests</label>
+      <input id="guests" name="guests" type="number" min="1" max="10" value="1" inputmode="numeric" />
+      <label for="note">A note for the couple</label>
+      <textarea id="note" name="note" rows="3"></textarea>
+      <button type="submit" class="send">Send my reply</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+    <p class="script sign-off" id="footerNames"></p>
+  </section>
+</div>
+
+<a class="reply-bar" id="replyBar" href="#rsvp">Reply to the invitation</a>
+<button class="music-btn" id="musicBtn" aria-label="Play music" aria-pressed="false" hidden>
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

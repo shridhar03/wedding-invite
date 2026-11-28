@@ -4,12 +4,14 @@ A frontend-only, 3D-animated wedding invitation website. No build step: plain HT
 
 ## What it does
 
-1. **Envelope intro**: a floating 3D envelope with a wax seal. Tapping it flips the flap open, slides the letter out and zooms into the invite.
-2. **Hero**: marigold toran, rotating mandala, a floral arch with an illustrated bride and groom (`assets/couple.svg`) that tilts with the mouse or phone gyroscope.
-3. **Invitation card**, **Save the Date** calendar that flips in 3D, a **live countdown** with flipping digits.
-4. **Event cards** (Haldi, Mehendi, Wedding, Reception) that rise in 3D on scroll and tilt under your finger or cursor.
-5. **Venue** with an embedded Google Map and a directions button, **RSVP on WhatsApp**, and falling rose and marigold petals throughout.
-6. **Music toggle**: plays `assets/music.mp3` if you add one, otherwise a soft generated melody.
+1. **Blow on the glitter**: the invite opens under a layer of sparkling red glitter. Guests tap, then blow on the phone's microphone (or swipe with a finger) to clear it.
+2. **Curtains open** on a dark stage: a spotlight, falling gold dust and the couple waltzing on a glowing platform, with names, date and venue.
+3. **Red satin and a lace envelope**: the letter rises out of the envelope as you scroll.
+4. **Save the date**: a desk calendar flips month by month to the wedding day, with "Add to my calendar".
+5. **The evening** timeline, **Where** (venue, directions, map, parking and stay), **Dress code** fabric swatches and palette, notes (gifts, adults only, unplugged vows).
+6. **RSVP form** that sends the reply to your WhatsApp, plus a floating "Reply to the invitation" button and a music toggle.
+
+The couple illustration is `assets/dance.svg`.
 
 ## Edit your details
 

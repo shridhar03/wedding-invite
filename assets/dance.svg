@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 50 360 470" role="img" aria-label="Illustration of the bride and groom">
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 320 464" role="img" aria-label="The bride and groom dancing">
+<defs>
     <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#b9805a"/>
       <stop offset="1" stop-color="#9a6442"/>
@@ -30,41 +30,66 @@
       <stop offset="1" stop-color="#f08a8a" stop-opacity="0"/>
     </radialGradient>
   </defs>
-
-  <!-- ============ BRIDE: hair behind body ============ -->
-  <g id="bride-back-hair">
-    <path d="M220 170 C200 220 206 260 196 320 C190 370 206 410 200 450 C230 440 250 455 268 440
-             C290 455 320 440 338 450 C328 400 344 360 330 300 C320 250 330 210 304 170 Z"
-          fill="#1a1110"/>
-    <path d="M212 300 q-10 30 4 60 q-12 30 2 62" stroke="#3b2724" stroke-width="3" fill="none" opacity=".7"/>
-    <path d="M326 290 q12 32 -2 62 q12 32 -2 66" stroke="#3b2724" stroke-width="3" fill="none" opacity=".7"/>
+<defs>
+  <linearGradient id="gown" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fffaf2"/><stop offset=".55" stop-color="#f3e6d6"/><stop offset="1" stop-color="#d9c3ad"/>
+  </linearGradient>
+  <linearGradient id="suit" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0c0a0c"/><stop offset=".6" stop-color="#1d1a1f"/><stop offset="1" stop-color="#0c0a0c"/>
+  </linearGradient>
+  <radialGradient id="rim" cx=".2" cy=".3" r=".9">
+    <stop offset="0" stop-color="#ffcf9a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<style>
+  .all { transform-origin: 175px 430px; animation: rock 6s ease-in-out infinite; }
+  .skirt { transform-origin: 196px 232px; animation: flare 3s ease-in-out infinite; }
+  .hair-sway { transform-origin: 200px 120px; animation: hair 3s ease-in-out infinite; }
+  @keyframes rock { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes flare { 0%,100% { transform: scaleX(1) skewX(0deg); } 25% { transform: scaleX(1.07) skewX(-4deg); } 75% { transform: scaleX(1.05) skewX(4deg); } }
+  @keyframes hair { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .all, .skirt, .hair-sway { animation: none; } }
+</style>
+<g class="all">
+  <!-- groom legs -->
+  <path d="M96 300 L92 428 L114 428 L120 330 L132 428 L152 428 L146 300 Z" fill="#0d0b0e"/>
+  <path d="M86 428 h34 v6 h-36 z M128 428 h30 v6 h-30 z" fill="#000"/>
+  <!-- bride long hair down her back -->
+  <g class="hair-sway">
+    <path d="M182 92 C214 96 236 130 232 176 C230 210 242 236 236 262 C222 252 214 230 208 206 C200 176 196 140 182 120 Z" fill="#1a1110"/>
+    <path d="M220 150 q10 26 0 52 q8 20 2 40" stroke="#3b2724" stroke-width="2.5" fill="none" opacity=".7"/>
   </g>
-
-  <!-- ============ GROOM body ============ -->
-  <g id="groom-body">
-    <path d="M60 520 C62 420 80 330 120 300 C140 290 165 288 190 296 C220 310 236 360 240 420 L244 520 Z"
-          fill="url(#sherwani)"/>
-    <!-- collar -->
-    <path d="M128 296 L150 318 L172 296 L168 284 L132 284 Z" fill="#efdcb2" stroke="#c9952f" stroke-width="2"/>
-    <!-- placket + buttons -->
-    <path d="M150 318 L152 520" stroke="#c9952f" stroke-width="2.5"/>
-    <g fill="url(#gold)">
-      <circle cx="150.5" cy="336" r="4"/><circle cx="151" cy="362" r="4"/>
-      <circle cx="151.4" cy="388" r="4"/><circle cx="151.8" cy="414" r="4"/>
-      <circle cx="152.2" cy="440" r="4"/>
-    </g>
-    <!-- embroidered border -->
-    <path d="M120 300 C100 330 88 380 84 520" stroke="url(#gold)" stroke-width="5" fill="none" opacity=".7"/>
-    <!-- maroon stole -->
-    <path d="M178 296 C200 320 212 380 206 520 L232 520 C238 420 226 330 196 298 Z" fill="#7a0b1f"/>
-    <path d="M206 520 C212 380 200 320 178 296" stroke="url(#gold)" stroke-width="3" fill="none"/>
-    <!-- groom's arm around bride -->
-    <path d="M212 330 C250 316 300 312 330 330 C338 336 336 348 326 350 C300 340 258 344 224 356 Z" fill="url(#sherwani)"/>
-    <ellipse cx="333" cy="342" rx="12" ry="9" fill="url(#gSkin)"/>
+  <!-- groom torso (tux) -->
+  <path d="M84 156 C92 140 112 132 130 132 C148 134 160 144 164 160 L162 306 L90 306 C84 260 80 200 84 156 Z" fill="url(#suit)"/>
+  <path d="M118 136 L128 176 L138 136 Z" fill="#f4efe8"/>
+  <path d="M124 140 l4 -4 l4 4 l-4 4 z" fill="#0c0a0c"/>
+  <path d="M116 136 L128 182 L108 214 L104 150 Z M140 136 L130 182 L150 214 L152 150 Z" fill="#141116"/>
+  <!-- groom raised left arm holding her hand -->
+  <path d="M92 158 C76 150 66 128 70 104 L82 102 C82 122 90 138 104 146 Z" fill="url(#suit)"/>
+  <!-- gown skirt -->
+  <g class="skirt">
+    <path d="M182 228 C150 262 118 330 96 436 L312 436 C296 340 254 262 212 228 Z" fill="url(#gown)"/>
+    <path d="M190 236 C176 290 160 360 150 436 M200 236 C204 300 214 370 228 436 M206 234 C232 290 262 360 284 436" stroke="#e2d0bd" stroke-width="2" fill="none"/>
+    <path d="M96 436 C150 426 250 426 312 436" stroke="#cdb59c" stroke-width="3" fill="none"/>
   </g>
-
-  <!-- ============ GROOM head ============ -->
-  <g id="groom-head" transform="translate(0 26) rotate(4 152 170)">
+  <!-- neckline / shoulders -->
+  <path d="M174 152 C180 140 188 134 192 128 L204 128 C208 134 214 140 218 152 Z" fill="url(#bSkin)"/>
+  <!-- bride bodice -->
+  <path d="M176 150 C186 142 204 142 214 150 L216 232 L180 232 Z" fill="url(#gown)"/>
+  <path d="M178 158 Q196 166 214 158" stroke="#d9c3ad" stroke-width="2" fill="none"/>
+  <!-- bride shoulders / arms -->
+  <path d="M176 152 C168 150 160 152 152 140 L146 132 C150 128 156 128 160 132 C166 140 172 144 180 146 Z" fill="url(#bSkin)"/>
+  <!-- her right arm reaching to the raised hands -->
+  <path d="M180 148 C160 128 120 112 86 100 L84 108 C118 122 156 140 176 158 Z" fill="url(#bSkin)"/>
+  <!-- joined hands -->
+  <ellipse cx="78" cy="104" rx="9" ry="8" fill="url(#gSkin)"/>
+  <ellipse cx="84" cy="106" rx="7" ry="6" fill="url(#bSkin)"/>
+  <!-- groom's right hand on her back -->
+  <path d="M160 176 C176 190 196 196 214 192 L216 202 C196 210 172 204 156 192 Z" fill="url(#suit)"/>
+  <ellipse cx="216" cy="196" rx="8" ry="7" fill="url(#gSkin)"/>
+  <!-- warm rim light -->
+  <!-- heads -->
+  <g transform="translate(44 -36) scale(.56) rotate(10 151 170)"><g id="groom-head">
     <!-- neck -->
     <path d="M132 230 L134 292 L168 292 L170 230 Z" fill="#94603f"/>
     <!-- ears -->
@@ -107,29 +132,8 @@
     <path d="M120 84 C140 70 168 70 190 82" stroke="#3d2e29" stroke-width="2.5" fill="none" opacity=".8"/>
     <path d="M124 96 C144 84 170 84 192 96" stroke="#3d2e29" stroke-width="2" fill="none" opacity=".6"/>
     <path d="M150 64 C160 56 176 56 186 66" stroke="#1b1412" stroke-width="7" fill="none" stroke-linecap="round"/>
-  </g>
-
-  <!-- ============ BRIDE body ============ -->
-  <g id="bride-body">
-    <path d="M220 520 C222 430 230 360 250 330 C262 316 290 314 308 326 C334 346 350 420 360 520 Z" fill="url(#lehenga)"/>
-    <!-- neckline -->
-    <path d="M258 322 Q282 350 306 322" fill="url(#bSkin)"/>
-    <!-- necklace -->
-    <path d="M258 324 Q282 362 306 324" stroke="url(#gold)" stroke-width="5" fill="none"/>
-    <g fill="#f6d77c"><circle cx="282" cy="345" r="5"/><circle cx="270" cy="340" r="3"/><circle cx="294" cy="340" r="3"/></g>
-    <circle cx="282" cy="346" r="2.2" fill="#b3122e"/>
-    <!-- gold motifs -->
-    <g fill="#f6d77c" opacity=".85">
-      <circle cx="262" cy="400" r="3"/><circle cx="300" cy="392" r="3"/><circle cx="282" cy="430" r="3"/>
-      <circle cx="248" cy="460" r="3"/><circle cx="318" cy="450" r="3"/><circle cx="286" cy="490" r="3"/>
-    </g>
-    <!-- dupatta drape -->
-    <path d="M300 320 C330 340 346 400 352 520 L330 520 C326 430 314 370 292 334 Z" fill="#e94a5f" opacity=".75"/>
-    <path d="M300 320 C330 340 346 400 352 520" stroke="url(#gold)" stroke-width="4" fill="none"/>
-  </g>
-
-  <!-- ============ BRIDE head ============ -->
-  <g id="bride-head" transform="translate(0 20) rotate(-5 262 180)">
+  </g></g>
+  <g transform="translate(66 -28) scale(.5) rotate(-12 262 180)"><g id="bride-head">
     <!-- neck -->
     <path d="M248 230 L248 322 L278 322 L278 230 Z" fill="#e3ac86"/>
     <!-- face -->
@@ -175,8 +179,6 @@
       <path d="M301 207 L301 236" stroke="#e8e2d8" stroke-width="1.5"/>
       <path d="M297 236 L301 248 L305 236 Z" fill="#e8e2d8" stroke="#c9952f" stroke-width="1"/>
     </g>
-  </g>
-
-  <!-- wavy locks over shoulders -->
-  <path transform="translate(0 20)" d="M308 236 C326 270 312 300 330 330 C340 350 326 380 338 400 C322 390 318 360 316 340 C312 310 300 282 300 250Z" fill="#1a1110"/>
+  </g></g>
+</g>
 </svg>
