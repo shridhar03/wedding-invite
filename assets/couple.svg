@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 50 360 470" role="img" aria-label="Illustration of the bride and groom">
+  <defs>
+    <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9805a"/>
+      <stop offset="1" stop-color="#9a6442"/>
+    </linearGradient>
+    <linearGradient id="bSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2c9a6"/>
+      <stop offset="1" stop-color="#e2ad88"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1412"/>
+      <stop offset="1" stop-color="#3a2a24" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="sherwani" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf1dc"/>
+      <stop offset="1" stop-color="#e6d0a4"/>
+    </linearGradient>
+    <linearGradient id="lehenga" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3122e"/>
+      <stop offset="1" stop-color="#7a0b1f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9952f"/>
+      <stop offset=".5" stop-color="#f6d77c"/>
+      <stop offset="1" stop-color="#c9952f"/>
+    </linearGradient>
+    <radialGradient id="blush">
+      <stop offset="0" stop-color="#f08a8a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f08a8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ============ BRIDE: hair behind body ============ -->
+  <g id="bride-back-hair">
+    <path d="M220 170 C200 220 206 260 196 320 C190 370 206 410 200 450 C230 440 250 455 268 440
+             C290 455 320 440 338 450 C328 400 344 360 330 300 C320 250 330 210 304 170 Z"
+          fill="#1a1110"/>
+    <path d="M212 300 q-10 30 4 60 q-12 30 2 62" stroke="#3b2724" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M326 290 q12 32 -2 62 q12 32 -2 66" stroke="#3b2724" stroke-width="3" fill="none" opacity=".7"/>
+  </g>
+
+  <!-- ============ GROOM body ============ -->
+  <g id="groom-body">
+    <path d="M60 520 C62 420 80 330 120 300 C140 290 165 288 190 296 C220 310 236 360 240 420 L244 520 Z"
+          fill="url(#sherwani)"/>
+    <!-- collar -->
+    <path d="M128 296 L150 318 L172 296 L168 284 L132 284 Z" fill="#efdcb2" stroke="#c9952f" stroke-width="2"/>
+    <!-- placket + buttons -->
+    <path d="M150 318 L152 520" stroke="#c9952f" stroke-width="2.5"/>
+    <g fill="url(#gold)">
+      <circle cx="150.5" cy="336" r="4"/><circle cx="151" cy="362" r="4"/>
+      <circle cx="151.4" cy="388" r="4"/><circle cx="151.8" cy="414" r="4"/>
+      <circle cx="152.2" cy="440" r="4"/>
+    </g>
+    <!-- embroidered border -->
+    <path d="M120 300 C100 330 88 380 84 520" stroke="url(#gold)" stroke-width="5" fill="none" opacity=".7"/>
+    <!-- maroon stole -->
+    <path d="M178 296 C200 320 212 380 206 520 L232 520 C238 420 226 330 196 298 Z" fill="#7a0b1f"/>
+    <path d="M206 520 C212 380 200 320 178 296" stroke="url(#gold)" stroke-width="3" fill="none"/>
+    <!-- groom's arm around bride -->
+    <path d="M212 330 C250 316 300 312 330 330 C338 336 336 348 326 350 C300 340 258 344 224 356 Z" fill="url(#sherwani)"/>
+    <ellipse cx="333" cy="342" rx="12" ry="9" fill="url(#gSkin)"/>
+  </g>
+
+  <!-- ============ GROOM head ============ -->
+  <g id="groom-head" transform="translate(0 26) rotate(4 152 170)">
+    <!-- neck -->
+    <path d="M132 230 L134 292 L168 292 L170 230 Z" fill="#94603f"/>
+    <!-- ears -->
+    <ellipse cx="104" cy="168" rx="9" ry="15" fill="#a66d4a"/>
+    <ellipse cx="198" cy="168" rx="9" ry="15" fill="#a66d4a"/>
+    <!-- face -->
+    <path d="M106 140 C106 100 196 100 196 140 L196 188 C196 236 172 258 151 258 C130 258 106 236 106 188 Z" fill="url(#gSkin)"/>
+    <!-- full beard (sideburns to chin) -->
+    <path d="M106 160 C106 196 112 220 124 236 C134 250 142 258 151 258 C160 258 168 250 178 236
+             C190 220 196 196 196 160 L190 162 C190 184 186 198 176 206 C168 214 160 212 151 212
+             C142 212 134 214 126 206 C116 198 112 184 112 162 Z" fill="#1f1714"/>
+    <path d="M140 222 Q151 226 162 222 Q160 232 151 233 Q142 232 140 222Z" fill="#2b201c"/>
+    <!-- moustache -->
+    <path d="M128 206 C136 196 146 198 151 202 C156 198 166 196 174 206 C166 204 158 206 151 208 C144 206 136 204 128 206Z" fill="#1a1210"/>
+    <!-- mouth / smile -->
+    <path d="M139 215 Q151 221 163 215 Q151 227 139 215Z" fill="#8e4a3c"/>
+    <path d="M139 215 Q151 221 163 215" stroke="#3a1c16" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M151 160 C149 172 146 182 142 188 C146 193 156 193 160 188" stroke="#7a4a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- eyebrows: thick, slightly arched -->
+    <path d="M118 146 C126 138 138 138 144 142 L143 147 C136 144 126 145 119 150Z" fill="#1a1210"/>
+    <path d="M184 146 C176 138 164 138 158 142 L159 147 C166 144 176 145 183 150Z" fill="#1a1210"/>
+    <!-- eyes -->
+    <g>
+      <path d="M121 162 Q131 154 141 162 Q131 168 121 162Z" fill="#fff"/>
+      <circle cx="131" cy="161.5" r="4.6" fill="#2c1a12"/><circle cx="132.4" cy="160" r="1.3" fill="#fff"/>
+      <path d="M120 162 Q131 152 142 161" stroke="#1a1210" stroke-width="2.2" fill="none"/>
+      <path d="M161 162 Q171 154 181 162 Q171 168 161 162Z" fill="#fff"/>
+      <circle cx="171" cy="161.5" r="4.6" fill="#2c1a12"/><circle cx="172.4" cy="160" r="1.3" fill="#fff"/>
+      <path d="M160 161 Q171 152 182 162" stroke="#1a1210" stroke-width="2.2" fill="none"/>
+    </g>
+    <!-- hairline -->
+    <path d="M106 132 C110 112 130 102 151 102 C172 102 192 112 196 132 C188 122 172 118 151 120 C130 118 114 122 106 132Z" fill="#1b1412"/>
+    <!-- fade sides -->
+    <path d="M102 156 C100 130 104 112 112 104 L120 108 C112 120 110 138 110 160 Z" fill="url(#fade)"/>
+    <path d="M200 156 C202 130 198 112 190 104 L182 108 C190 120 192 138 192 160 Z" fill="url(#fade)"/>
+    <!-- top hair: voluminous, swept up -->
+    <path d="M104 124 C96 92 116 66 146 62 C170 58 196 66 204 88 C210 102 204 118 198 126
+             C192 112 180 104 166 108 C150 100 128 102 116 112 C110 116 106 120 104 124Z" fill="#1b1412"/>
+    <path d="M120 84 C140 70 168 70 190 82" stroke="#3d2e29" stroke-width="2.5" fill="none" opacity=".8"/>
+    <path d="M124 96 C144 84 170 84 192 96" stroke="#3d2e29" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M150 64 C160 56 176 56 186 66" stroke="#1b1412" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- ============ BRIDE body ============ -->
+  <g id="bride-body">
+    <path d="M220 520 C222 430 230 360 250 330 C262 316 290 314 308 326 C334 346 350 420 360 520 Z" fill="url(#lehenga)"/>
+    <!-- neckline -->
+    <path d="M258 322 Q282 350 306 322" fill="url(#bSkin)"/>
+    <!-- necklace -->
+    <path d="M258 324 Q282 362 306 324" stroke="url(#gold)" stroke-width="5" fill="none"/>
+    <g fill="#f6d77c"><circle cx="282" cy="345" r="5"/><circle cx="270" cy="340" r="3"/><circle cx="294" cy="340" r="3"/></g>
+    <circle cx="282" cy="346" r="2.2" fill="#b3122e"/>
+    <!-- gold motifs -->
+    <g fill="#f6d77c" opacity=".85">
+      <circle cx="262" cy="400" r="3"/><circle cx="300" cy="392" r="3"/><circle cx="282" cy="430" r="3"/>
+      <circle cx="248" cy="460" r="3"/><circle cx="318" cy="450" r="3"/><circle cx="286" cy="490" r="3"/>
+    </g>
+    <!-- dupatta drape -->
+    <path d="M300 320 C330 340 346 400 352 520 L330 520 C326 430 314 370 292 334 Z" fill="#e94a5f" opacity=".75"/>
+    <path d="M300 320 C330 340 346 400 352 520" stroke="url(#gold)" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- ============ BRIDE head ============ -->
+  <g id="bride-head" transform="translate(0 20) rotate(-5 262 180)">
+    <!-- neck -->
+    <path d="M248 230 L248 322 L278 322 L278 230 Z" fill="#e3ac86"/>
+    <!-- face -->
+    <path d="M222 150 C222 112 302 112 302 150 L302 192 C302 234 282 256 262 256 C242 256 222 234 222 192 Z" fill="url(#bSkin)"/>
+    <!-- blush -->
+    <ellipse cx="236" cy="204" rx="14" ry="9" fill="url(#blush)"/>
+    <ellipse cx="288" cy="204" rx="14" ry="9" fill="url(#blush)"/>
+    <!-- eyebrows: thin arched -->
+    <path d="M232 160 Q242 150 254 156" stroke="#2a1a16" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M292 160 Q282 150 270 156" stroke="#2a1a16" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- eyes: large, almond, with liner -->
+    <path d="M232 176 Q243 166 254 176 Q243 183 232 176Z" fill="#fff"/>
+    <circle cx="243" cy="175.5" r="5.2" fill="#2a160e"/><circle cx="244.6" cy="174" r="1.5" fill="#fff"/>
+    <path d="M230 177 Q243 163 256 175 L259 172" stroke="#140c0a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M270 176 Q281 166 292 176 Q281 183 270 176Z" fill="#fff"/>
+    <circle cx="281" cy="175.5" r="5.2" fill="#2a160e"/><circle cx="282.6" cy="174" r="1.5" fill="#fff"/>
+    <path d="M268 175 Q281 163 294 177 L297 174" stroke="#140c0a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M262 182 C261 194 258 202 256 206 C259 209 265 209 268 206" stroke="#c28766" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="268.5" cy="205" r="1.8" fill="#f6d77c"/>
+    <!-- lips: soft closed smile -->
+    <path d="M249 222 Q262 216 275 222 Q262 233 249 222Z" fill="#d9707a"/>
+    <path d="M249 222 Q262 227 275 222" stroke="#a84a55" stroke-width="1.6" fill="none"/>
+    <!-- bindi -->
+    <circle cx="262" cy="150" r="3" fill="#b3122e"/>
+    <!-- front hair: side-swept, framing face -->
+    <path d="M218 196 C210 150 222 112 258 104 C292 98 314 120 310 170 C306 150 300 134 288 126
+             C276 136 252 132 240 124 C230 134 226 160 226 196 Z" fill="#1a1110"/>
+    <path d="M240 124 C232 150 228 190 230 230 C222 214 216 196 218 170 C220 150 228 132 240 124Z" fill="#1a1110"/>
+    <path d="M300 136 C310 160 310 200 304 236 C314 214 318 190 314 162 C312 148 306 140 300 136Z" fill="#1a1110"/>
+    <path d="M246 112 C262 104 284 106 298 118" stroke="#3b2724" stroke-width="2" fill="none"/>
+    <!-- maang tikka -->
+    <path d="M258 104 L262 140" stroke="url(#gold)" stroke-width="1.6"/>
+    <circle cx="262" cy="142" r="4" fill="#f6d77c"/>
+    <!-- drop earrings -->
+    <g class="earring">
+      <circle cx="223" cy="204" r="3" fill="#f6d77c"/>
+      <path d="M223 207 L223 236" stroke="#e8e2d8" stroke-width="1.5"/>
+      <path d="M219 236 L223 248 L227 236 Z" fill="#e8e2d8" stroke="#c9952f" stroke-width="1"/>
+    </g>
+    <g class="earring">
+      <circle cx="301" cy="204" r="3" fill="#f6d77c"/>
+      <path d="M301 207 L301 236" stroke="#e8e2d8" stroke-width="1.5"/>
+      <path d="M297 236 L301 248 L305 236 Z" fill="#e8e2d8" stroke="#c9952f" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- wavy locks over shoulders -->
+  <path transform="translate(0 20)" d="M308 236 C326 270 312 300 330 330 C340 350 326 380 338 400 C322 390 318 360 316 340 C312 310 300 282 300 250Z" fill="#1a1110"/>
+</svg>
