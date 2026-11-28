@@ -20,7 +20,8 @@
 
   const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   $("#mapLink").href = mapUrl(C.venue.mapQuery);
-  $("#mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(C.venue.mapQuery)}&output=embed`;
+  const mapFrame = $("#mapFrame");
+  if (mapFrame) mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(C.venue.mapQuery)}&output=embed`;
 
   const rsvp = $("#rsvpBtn");
   if (C.rsvpWhatsApp) {
